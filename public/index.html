@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Auth Website</title>
+  </head>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/0.21.1/axios.min.js"></script>
+   
+  <script>
+  async function signup(){
+    const username = document.getElementById('signup-username').value;
+    const password = document.getElementById('signup-password').value;
+
+   await axios.post("http://localhost:3000/signup", {
+      username: username,
+      password: password
+    })
+  
+  }
+
+
+  </script>
+
+
+  <body>
+    <div>
+      Signup
+      <input type="text" id="signup-username" name="username" placeholder="Username" />
+      <input type="password" id="signup-password" name="password" placeholder="Password" />
+      <button onclick="signup()">Submit</button>
+    </div>
+    <div>
+      Signin
+      <input type="text" name="username" placeholder="Username" />
+      <input type="password" name="password" placeholder="Password" />
+      <button onclick="signup()">Submit</button>
+    </div>
+
+    <div>
+      UserInfo
+      <div id="information"></div>
+    </div>
+    <div>
+      <button onclick="logout()"></button>
+    </div>
+  </body>
+</html>
