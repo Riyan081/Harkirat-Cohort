@@ -1,7 +1,10 @@
 const express = require('express');
 const jwt = require('jsonwebtoken');
+const cors = require('cors');
+const path = require('path');
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 const users = [];
@@ -51,7 +54,7 @@ app.post("/login", (req, res) => {
 });
 
 app.get("/", (req, res) => {
-    res.sendFile(__dirname+"./public/index.html");
+    res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
 app.get("/me", (req,res)=>{
