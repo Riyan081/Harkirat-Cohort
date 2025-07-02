@@ -1,10 +1,16 @@
 const express = require("express");
-const Router = express.Router();
-const courseRouter = Router();
+const courseRouter = express.Router();
 
 
-courseRouter.post("/purchase", (req, res) => {});
 
-courseRouter.get("/preview", (req, res) => {});
+courseRouter.post("/purchase", (req, res) => {
+    // Logic to handle course purchase
+    res.send("Course purchase endpoint");
+});
+
+courseRouter.get("/preview", (req, res) => {
+    // Logic to handle course preview
+    res.send("Course preview endpoint");
+});
 
 module.exports = courseRouter;

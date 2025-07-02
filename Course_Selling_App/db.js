@@ -1,6 +1,6 @@
 const e = require("express");
 const mongoose = require("mongoose");
-mongoose.connect("mongodb+srv://Ren:Riyan%409822@namastenode.xcitv.mongodb.net/");
+mongoose.connect("mongodb+srv://Ren:Riyan%409822@namastenode.xcitv.mongodb.net/coursera-app");
 
 
 
