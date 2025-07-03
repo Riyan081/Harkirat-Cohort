@@ -4,6 +4,8 @@ const userRouter = express.Router();
 const bcrypt = require("bcrypt");
 const z = require("zod");
 const jwt = require("jsonwebtoken");
+const { JWT_USER_PASSWORD } = require("../config");
+
 
 userRouter.post("/signup", async (req, res) => {
   const requireBody = z.object({
@@ -67,7 +69,7 @@ userRouter.post("/signin", async (req, res) => {
 
     const token = jwt.sign({
         id:user._id,
-    },"Riyan@123");
+    },JWT_USER_PASSWORD);
 
     res.json({
         message:"User sign in successfully",

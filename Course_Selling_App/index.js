@@ -3,6 +3,7 @@ const userRouter = require("./routes/user");
 const courseRouter = require("./routes/course");
 const adminRouter = require("./routes/admin");
 const mongoose = require("mongoose");
+const { MONGO_URL } = require("./config");
 
 
 const app = express();
@@ -14,7 +15,7 @@ app.use("/api/v1/admin", adminRouter);
 
 async function main() {
   await mongoose.connect(
-    "mongodb+srv://Ren:Riyan%409822@namastenode.xcitv.mongodb.net/coursera-app"
+ MONGO_URL
   );
 
   app.listen(3000, () => {

@@ -2,8 +2,11 @@ const express = require("express");
 const adminRouter = express.Router();
 const bcrypt = require("bcrypt");
 const z = require("zod");
-const {adminModel, AdminModel} = require("../db");
+const {adminModel, AdminModel, CourseModel} = require("../db");
 const jwt = require("jsonwebtoken");
+
+const { JWT_ADMIN_PASSWORD } = require("../config");
+const adminMiddleware = require("../middleware/admin");
 
 
 adminRouter.post("/signup", async(req,res)=>{
@@ -71,7 +74,7 @@ adminRouter.post("/signin", async(req,res)=>{
     
         const token = jwt.sign({
             id:admin._id,
-        },"Riyan@123");
+        },JWT_ADMIN_PASSWORD);
     
         res.json({
             message:"User sign in successfully",
@@ -84,15 +87,70 @@ adminRouter.post("/signin", async(req,res)=>{
 
 });
 
-adminRouter.post("/course", (req,res)=>{
-    // create course
-    res.send("Create Course Endpoint");
+adminRouter.post("/course", adminMiddleware, async (req,res)=>{
+    const adminId= req.userId;
+
+    const{title, description, price, imageUrl } = req.body;
+
+    const c = await CourseModel.create({
+        title,
+        description,
+        price,
+        imageUrl,
+        creatorId: adminId,
+    })
+   
+    if(!c){
+        return res.status(500).send("Error creating course");
+    }
+
+    res.json({
+        message:"Course created successfully",
+        course: c,
+    });
 });
 
 
-adminRouter.get("/course/bulk", (req,res)=>{
-    // Get all courses
-    res.send("Get All Courses Endpoint");
+adminRouter.get("/course/bulk", adminMiddleware, async(req,res)=>{
+    const adminId = req.userId;
+
+    const courses = await CourseModel.find({
+        creatorId: adminId,
+    });
+
+    res.json({
+        message:"Courses fetched successfully",
+        courses: courses,
+    })
+
+ 
+
+});
+
+adminRouter.put("/course", adminMiddleware, async (req,res)=>{
+    const adminId = req.userId;
+    const{courseId,title, description, price, imageUrl,creatorId} = req.body;
+
+if(creatorId !== adminId){
+    return res.status(403).send("You are not authorized to update this course");
+}
+     
+    const u = CourseModel.updateOne({
+       _id: courseId,
+       creatorId: adminId,
+    },{
+        title,
+        description,
+        price,
+        imageUrl,
+    })
+
+    res.json({
+        message:"Course updated successfully",
+        course: u,
+    })
+
+
 
 });
 
