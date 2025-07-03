@@ -1,10 +1,11 @@
 const express = require("express");
-const { UserModel } = require("../db");
+const { UserModel ,PurchaseModel} = require("../db");
 const userRouter = express.Router();
 const bcrypt = require("bcrypt");
 const z = require("zod");
 const jwt = require("jsonwebtoken");
 const { JWT_USER_PASSWORD } = require("../config");
+const userMiddleware = require("../middleware/user");
 
 
 userRouter.post("/signup", async (req, res) => {
@@ -82,9 +83,30 @@ userRouter.post("/signin", async (req, res) => {
   
 });
 
-userRouter.get("/purchases", (req, res) => {
-  // Get User Purchases Logic
-  res.send("Get User Purchases Endpoint");
+userRouter.get("/purchases",userMiddleware, async (req, res) => {
+ const userId = req.userId;
+  if (!userId) {
+    return res.status(400).json({
+      message: "User ID is required",
+    });
+  }
+
+  const purchased = await PurchaseModel.find({
+    userId: userId
+  })
+
+
+  if(!purchased || purchased.length===0){
+    return res.status(400).json({
+        message: "No courses purchased",
+    })
+  }
+
+  res.json({
+    message: "Purchased courses fetched successfully",
+    purchased: purchased,
+  })
+   
 });
 
 module.exports = userRouter;

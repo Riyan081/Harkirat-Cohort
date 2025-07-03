@@ -135,7 +135,7 @@ if(creatorId !== adminId){
     return res.status(403).send("You are not authorized to update this course");
 }
      
-    const u = CourseModel.updateOne({
+    const u = await CourseModel.updateOne({
        _id: courseId,
        creatorId: adminId,
     },{
