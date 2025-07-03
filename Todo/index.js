@@ -12,6 +12,7 @@ mongoose.connect(
 const app = express();
 app.use(express.json());
 
+
 app.post("/signup", async (req, res) => {
   const requireBody = z.object({
     email: z.string().email().max(50),

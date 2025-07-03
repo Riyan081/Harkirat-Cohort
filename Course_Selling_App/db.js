@@ -1,6 +1,6 @@
-const e = require("express");
+const express = require("express");
 const mongoose = require("mongoose");
-mongoose.connect("mongodb+srv://Ren:Riyan%409822@namastenode.xcitv.mongodb.net/coursera-app");
+
 
 
 
@@ -18,11 +18,11 @@ const userSchema = new mongoose.Schema({
     },
    firstName:{
         type: String,
-        required: true
+        
     },
     lastName:{
         type: String,
-        required: true
+       
     },
    
    },{
