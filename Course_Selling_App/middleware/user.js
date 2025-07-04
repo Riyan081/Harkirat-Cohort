@@ -2,7 +2,7 @@ const { JWT_USER_PASSWORD } = require("../config");
 const jwt = require("jsonwebtoken");
 
 function userMiddleware(req,res,next){
-  const token = req.header.token;
+  const token = req.headers.token;
     if(!token){
         return res.status(401).send("Access denied. No token provided.");
     }

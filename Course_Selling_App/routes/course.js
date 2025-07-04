@@ -38,8 +38,8 @@ courseRouter.post("/purchase",userMiddleware,async (req, res) => {
     });
 });
 
-courseRouter.get("/preview", userMiddleware,async (req, res) => {
-    const userId = req.userId;
+courseRouter.get("/preview", async (req, res) => {
+  
 
 
     const courses = await CourseModel.find({

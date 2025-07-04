@@ -1,5 +1,5 @@
 const express = require("express");
-const { UserModel ,PurchaseModel} = require("../db");
+const { UserModel ,PurchaseModel,CourseModel} = require("../db");
 const userRouter = express.Router();
 const bcrypt = require("bcrypt");
 const z = require("zod");
@@ -102,9 +102,14 @@ userRouter.get("/purchases",userMiddleware, async (req, res) => {
     })
   }
 
+  courseData = await CourseModel.find({
+   _id:{$in: purchased.map(p => p.courseId)}
+  })
+
   res.json({
     message: "Purchased courses fetched successfully",
     purchased: purchased,
+    courses: courseData,
   })
    
 });
