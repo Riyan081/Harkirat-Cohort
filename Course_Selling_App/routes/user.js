@@ -102,6 +102,8 @@ userRouter.get("/purchases",userMiddleware, async (req, res) => {
     })
   }
 
+  
+
   courseData = await CourseModel.find({
    _id:{$in: purchased.map(p => p.courseId)}
   })
