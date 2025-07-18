@@ -19,6 +19,7 @@ function App() {
     ws.send(JSON.stringify({
       type: "join",
       payload: { roomId: "blue" },
+    //  username:"user1"
     }));
   };
 

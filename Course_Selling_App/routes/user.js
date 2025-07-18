@@ -13,7 +13,7 @@ userRouter.post("/signup", async (req, res) => {
     email: z.string().email().max(50),
     password: z.string().min(6).max(50),
     firstName: z.string().min(1).max(50),
-    lastName: z.string().min(1).max(50),
+    lastName: z.string().min(1).max(50), //if it is optional  lastName: z.string().min(1).max(50).optional(),
   });
 
   const parseDataWithSucess = requireBody.safeParse(req.body);
