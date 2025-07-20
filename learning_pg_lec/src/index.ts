@@ -160,7 +160,7 @@ app.get("/metadata", async (req, res) => {
     FROM users 
    FULL JOIN address ON users.id = address.user_id 
     WHERE users.id = $1;`;
-
+ 
     const response = await pgClient.query(query,[id]);
     res.json({
      response:  response.rows
