@@ -1,37 +1,18 @@
-"use client";
 import { useEffect, useState } from "react";
 import axios from "axios";
 
-export default function Home() {
-  const[data,setData] = useState();
-  const[loading,setLoading] = useState(true);
+export default async function Home() {
+  const response = await axios.get(
+    "http://localhost:3000/api/v1/user/details"
+  );
+ await new Promise(r => setTimeout(r,1000));
+ 
+  const data = response.data;
 
-
-  function getData(){
-    axios.get("https://week-13-offline.kirattechnologies.workers.dev/api/v1/user/details")
-    .then(response=>{
-      setData(response.data);
-      setLoading(false);
-    })
-  }
-
-  useEffect(()=>{
-    getData();
-  },[])
-
-
-  if(loading){
-    return(
-      <div>
-        Loading;;;
-      </div>
-    )
-  }
   return (
-    <div >
-     UserPage
-
-     {data.name}
+    <div>
+      UserPage
+      {data.name}
     </div>
   );
 }
